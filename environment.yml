@@ -1,0 +1,22 @@
+name: mh-crop-water
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - botocore
+  - dask
+  - distributed
+  - duckdb
+  - exactextract
+  - geopandas
+  - jupyterlab
+  - matplotlib
+  - numpy
+  - odc-stac
+  - pandas
+  - planetary-computer
+  - pystac-client
+  - rioxarray
+  - scikit-learn
+  - xarray
+  - xarray-spatial
+  - xvec
