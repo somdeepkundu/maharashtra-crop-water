@@ -24,7 +24,7 @@ Consistency rule: **net sown area â‰¤ cropland area**, while **gross sown area â
 | Rainfall | CHIRPS v2.0 daily | [UCSB CHC](https://data.chc.ucsb.edu/products/CHIRPS-2.0/) |
 | Cropland base | ESA WorldCover 10 m | Planetary Computer STAC |
 
-## Method (outline)
+## Method (outline) 
 
 1. Cropland mask from WorldCover, refined with the NDVI time series
 2. Monthly NDVI, NDWI and OPTRAM soil-moisture index composites, plus CHIRPS monthly rainfall
