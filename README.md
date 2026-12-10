@@ -33,7 +33,7 @@ Consistency rule: **net sown area ≤ cropland area**, while **gross sown area �
 5. Anomalies (z-scores) against 2019–2024
 6. District- and taluka-level summary tables, statewide maps and a written report
 
-See [`docs/METHODS.md`](docs/METHODS.md) for details.
+See [`docs/PLAN.md`](docs/PLAN.md) for the flowchart, timeline and report outline, and [`docs/METHODS.md`](docs/METHODS.md) for formulas.
 
 ## Layout
 
