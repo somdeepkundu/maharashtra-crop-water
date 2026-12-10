@@ -1,6 +1,8 @@
 # Maharashtra Crop Water
 
-Open-source mapping of **cropland, net and gross sown area, and irrigated vs rainfed land** across Maharashtra for the water year **June 2025 – May 2026**, built from open satellite data and shown in an interactive space–time map.
+Open-source mapping of **cropland, net and gross sown area, and irrigated vs rainfed land** across Maharashtra for the water year **June 2025 – May 2026**, built from open satellite data.
+
+**Phase 1 (current):** statewide maps plus an analysis report. **Phase 2 (if funded as a project):** an interactive dashboard.
 
 Everything here is open: open data (Sentinel-2, Sentinel-1, CHIRPS, ESA WorldCover), open code (Python, xarray, Dask) and open hosting (GitHub Pages).
 
@@ -29,7 +31,7 @@ Consistency rule: **net sown area ≤ cropland area**, while **gross sown area �
 3. Season detection per pixel → net sown area, gross sown area, cropping intensity
 4. Irrigated = green and moist in Rabi or Summer while CHIRPS rainfall is near zero
 5. Anomalies (z-scores) against 2019–2024
-6. Village- and taluka-level aggregation → GeoJSON for the app
+6. District- and taluka-level summary tables, statewide maps and a written report
 
 See [`docs/METHODS.md`](docs/METHODS.md) for details.
 
@@ -39,7 +41,9 @@ See [`docs/METHODS.md`](docs/METHODS.md) for details.
 notebooks/   step-by-step notebooks (start with 01)
 scripts/     batch scripts for the full-state, tiled run
 data/        small outputs (boundaries, village summaries); large rasters go to Releases
-app/         interactive map (GitHub Pages)
+maps/        final statewide maps (PNG/PDF)
+report/      analysis report
+app/         reserved for a Phase 2 dashboard
 docs/        methods and notes
 ```
 
