@@ -6,3 +6,6 @@ __pycache__/
 data/raw/
 data/tmp/
 .env
+
+# GeoTIFF outputs that belong in the repo (small, final)
+!outputs/**/*.tif
