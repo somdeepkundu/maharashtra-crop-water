@@ -1,10 +1,10 @@
 // =====================================================================
-// Irrigated vs rainfed cropland, Maharashtra, water year 2025-26
+// Irrigated vs rainfed cropland, Maharashtra, water year 2025-26 — v2 (late-season test)
 // Runs as background tasks: Tasks tab -> RUN both. ~30-90 min.
 // RuDRA Lab, C-TARA, IIT Bombay
 // =====================================================================
-var NDVI_GREEN   = 0.45;   // crop counted as green above this (90th pct NDVI)
-var DRY_RAIN_MAX = 60;     // mm: dry window must get less rain than this
+var NDVI_GREEN   = 0.50;   // crop counted as green above this (90th pct NDVI)
+var DRY_RAIN_MAX = 30;     // mm: dry window must get less rain than this
 var AREA_SCALE   = 30;     // m, for hectare totals
 var MAP_SCALE    = 100;    // m, for the map GeoTIFF
 
@@ -25,12 +25,12 @@ function greenness(start, end) {
     })
     .reduce(ee.Reducer.percentile([90])).rename('ndvi');
 }
-var rabiNDVI   = greenness('2025-12-01', '2026-03-01');
-var summerNDVI = greenness('2026-03-15', '2026-06-01');
+var rabiNDVI   = greenness('2026-02-15', '2026-04-01');   // late Rabi
+var summerNDVI = greenness('2026-04-01', '2026-06-01');   // Summer
 
 var chirps = ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY');
-var rabiRain   = chirps.filterDate('2025-12-01', '2026-03-01').sum();
-var summerRain = chirps.filterDate('2026-03-15', '2026-06-01').sum();
+var rabiRain   = chirps.filterDate('2026-02-15', '2026-04-01').sum();
+var summerRain = chirps.filterDate('2026-04-01', '2026-06-01').sum();
 
 var crop = ee.ImageCollection('ESA/WorldCover/v200').first().eq(40);
 
@@ -58,13 +58,13 @@ var distAreas = areas.reduceRegions({
 });
 
 Export.table.toDrive({
-  collection: distAreas, description: 'MH_irrigated_area_districts_2025_26',
+  collection: distAreas, description: 'MH_irrigated_area_v2_2025_26',
   folder: 'MH_crop_water', fileFormat: 'CSV',
   selectors: ['ADM2_NAME', 'total_ha', 'cropland_ha', 'rainfed_ha',
               'irrigated_rabi_ha', 'irrigated_rabi_summer_ha', 'irrigated_total_ha']
 });
 Export.image.toDrive({
-  image: cls, description: 'MH_irrigated_class_2025_26_100m',
+  image: cls, description: 'MH_irrigated_class_v2_2025_26_100m',
   folder: 'MH_crop_water', region: aoi.bounds(), scale: MAP_SCALE,
   crs: 'EPSG:4326', maxPixels: 1e10
 });

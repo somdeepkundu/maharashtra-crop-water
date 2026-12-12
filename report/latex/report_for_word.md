@@ -9,7 +9,7 @@ date: "December 2026"
 
 This study maps where Maharashtra's cropland was irrigated or rainfed in water year 2025–26 (1 June 2025 – 31 May 2026), using only open satellite data and open-source code. Phase 1 delivers statewide maps of cropland, net and gross sown area, cropping intensity, irrigated versus rainfed land, and seasonal anomalies of greenness (NDVI), leaf water (NDWI) and soil moisture (OPTRAM) against a 2019–24 baseline.
 
-The core idea is simple: after the monsoon ends, rainfall alone cannot keep a crop green, so cropland that stays green, wet and moist through the dry Rabi and Summer months is classed as irrigated. A first result shows that about **65%** of cropland had higher leaf water in Rabi 2025–26 than in the 2019–24 Rabi seasons, and **14%** had lower, with the strongest gains in Vidarbha.
+The core idea is simple: after the monsoon ends, rainfall alone cannot keep a crop green, so cropland that stays green, wet and moist through the dry Rabi and Summer months is classed as irrigated. In 2025–26 Maharashtra had about **174.7 lakh ha** of cropland, of which **56.1 lakh ha (32%)** was irrigated and 118.6 lakh ha (68%) rainfed; irrigation concentrates in the Nashik–Ahmednagar–Aurangabad belt and along rivers, while most of Vidarbha and Marathwada is rainfed. Rabi leaf water was also higher than in 2019–24 on about 65% of cropland. All numbers are preliminary.
 
 # 1. Study area and period
 
@@ -131,19 +131,19 @@ This result is preliminary and unvalidated. Higher NDWI can mean more irrigated 
 
 <!-- IRRIGATED_SECTION -->
 
-# 5. Validation
+# 6. Validation
 
 1. **Internal consistency.** In every district, net sown area must not exceed cropland, and gross sown area must not fall below net sown area.
 2. **Government statistics.** District net sown, gross cropped and net irrigated area are compared with the latest land-use statistics of the Maharashtra Agriculture Department and the Directorate of Economics and Statistics, reported as R² and percentage difference.
 3. **Field data.** Crop and irrigation records from Loni Devkar, Datli and Musalgaon are compared pixel by pixel (overall accuracy and confusion matrix). The VNMKV lysimeter site checks *W* against a known irrigation schedule.
 
-# 6. Expected outputs and timeline
+# 7. Expected outputs and timeline
 
 Phase 1 delivers statewide maps (PNG, PDF and GeoTIFF) of cropland, sown area, cropping intensity, irrigated versus rainfed land and seasonal anomalies; district and taluka tables in hectares; and this report extended with results (Figure 4).
 
 ![Figure 4. Phase 1 timeline. Setup and the preliminary Rabi NDWI anomaly are done; other dates are targets.](figures/fig4_timeline.png){width=95%}
 
-# 7. Limitations
+# 8. Limitations
 
 - **Kharif clouds.** Monsoon cloud leaves gaps in Sentinel-2; Sentinel-1 radar fills them, but Kharif season detection will be less certain than Rabi and Summer.
 - **Mixed pixels.** A 20 m pixel can hold several small fields; results are most reliable when summed to taluka and district.
@@ -151,7 +151,7 @@ Phase 1 delivers statewide maps (PNG, PDF and GeoTIFF) of cropland, sown area, c
 - **Rainfall resolution.** CHIRPS at about 5.5 km cannot resolve local storms.
 - **Statistics lag.** Government land-use statistics trail by a few years; validation uses the nearest available year.
 
-# 8. Next step: Phase 2 dashboard
+# 9. Next step: Phase 2 dashboard
 
 The same open, tiled pipeline can feed an interactive dashboard as a funded project: users pick a district, taluka or village and see irrigated and rainfed area, seasonal greenness, soil moisture and rainfall on a map with a time slider, rerun each water year at low cost.
 
@@ -172,3 +172,4 @@ All code, Earth Engine scripts, outputs and figures are public at <https://githu
 9. Sadeghi, M., Babaeian, E., Tuller, M., & Jones, S. B. (2017). The optical trapezoid model: A novel approach to remote sensing of soil moisture applied to Sentinel-2 and Landsat-8 observations. *Remote Sensing of Environment*, 198, 52–68. https://doi.org/10.1016/j.rse.2017.05.041
 10. Torres, R., et al. (2012). GMES Sentinel-1 mission. *Remote Sensing of Environment*, 120, 9–24. https://doi.org/10.1016/j.rse.2011.05.028
 11. Zanaga, D., et al. (2022). ESA WorldCover 10 m 2021 v200. Zenodo. https://doi.org/10.5281/zenodo.7254221
+12. Reserve Bank of India (2025). *Handbook of Statistics on Indian States 2024–25*, Tables 54–58: state-wise pattern of land use (source: Land Use Statistics at a Glance, Ministry of Agriculture and Farmers Welfare). https://www.rbi.org.in

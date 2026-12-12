@@ -27,7 +27,7 @@ import pandas as pd
 import rioxarray as rxr
 
 ROOT = Path(__file__).resolve().parents[1]
-CLASSES = ['Not cropland', 'Rainfed cropland', 'Irrigated, Rabi only', 'Irrigated, Rabi + Summer or perennial']
+CLASSES = ['Not cropland', 'Rainfed cropland', 'Irrigated, late Rabi', 'Irrigated, Summer or perennial']
 COLOURS = ['#e4e1da', '#d9b26a', '#5aa9d6', '#1d5f9e']
 
 
@@ -64,7 +64,7 @@ def make_map(cls, state, districts, t, out_png):
     ax = fig.add_axes([0.045, 0.085, 0.70, 0.815])
     ax.set_facecolor('#eef3f6')
     ext = [float(cls.x.min()), float(cls.x.max()), float(cls.y.min()), float(cls.y.max())]
-    img = np.where(np.isnan(cls.values), np.nan, cls.values)
+    img = np.where(cls.values == 255, np.nan, cls.values).astype('float32')
     ax.imshow(img, extent=ext, cmap=ListedColormap(COLOURS), norm=BoundaryNorm(np.arange(-.5, 4.5, 1), 4),
               interpolation='nearest', zorder=2)
     districts.boundary.plot(ax=ax, color='#6b6559', lw=.35, zorder=4)
@@ -104,8 +104,8 @@ def make_map(cls, state, districts, t, out_png):
              family='DejaVu Sans Mono')
     fig.text(0.045, 0.955, f"{t['irrigated_total_ha']/crop*100:.0f}% of Maharashtra's cropland was irrigated in 2025–26",
              fontsize=14, fontweight='bold', color='#1f2a30')
-    fig.text(0.045, 0.925, 'Irrigated = cropland still green (Sentinel-2 NDVI ≥ 0.45) in Rabi (Dec–Feb) or Summer '
-             '(Mar–May) while CHIRPS rainfall stayed below 60 mm.', fontsize=9, color='#4a5560')
+    fig.text(0.045, 0.925, 'Irrigated = cropland still green (Sentinel-2 NDVI ≥ 0.5) in late Rabi (15 Feb – 31 Mar) or Summer '
+             '(Apr–May) while CHIRPS rainfall stayed below 30 mm.', fontsize=9, color='#4a5560')
     fig.text(0.045, 0.022, 'Cropland: ESA WorldCover 2021. Map at 100 m; areas from Google Earth Engine. Boundaries: '
              'geoBoundaries (CC BY 4.0), display only. WGS 84.', fontsize=7.5, color='#777')
     fig.text(0.975, 0.022, 'RuDRA Lab, C-TARA, IIT Bombay', fontsize=7.5, color='#777', ha='right')
@@ -119,8 +119,8 @@ def write_sections(t, gen):
     rows = [('Geographical area of the state', t['total_ha'], None),
             ('Cropland', crop, 100.0),
             ('Irrigated cropland', t['irrigated_total_ha'], p('irrigated_total_ha')),
-            ('\u2003Rabi only', t['irrigated_rabi_ha'], p('irrigated_rabi_ha')),
-            ('\u2003Rabi + Summer or perennial', t['irrigated_rabi_summer_ha'], p('irrigated_rabi_summer_ha')),
+            ('\u2003Late Rabi only', t['irrigated_rabi_ha'], p('irrigated_rabi_ha')),
+            ('\u2003Summer or perennial', t['irrigated_rabi_summer_ha'], p('irrigated_rabi_summer_ha')),
             ('Rainfed cropland', t['rainfed_ha'], p('rainfed_ha'))]
     head = (f"In water year 2025--26, Maharashtra had about {lakh(crop)} of cropland, of which "
             f"{lakh(t['irrigated_total_ha'])} ({p('irrigated_total_ha'):.0f}\\%) was irrigated and "
@@ -138,13 +138,21 @@ def write_sections(t, gen):
         name = name.replace('\u2003', '\\quad ')
         tex.append(f"{name} & {ha:,.0f} & {ha/1e5:,.1f} & {'--' if sh is None else f'{sh:.1f}\\%'}\\\\")
     tex += ['\\bottomrule\\end{tabular}\\end{table}', '',
-            'Irrigated cropland is cropland that stayed green (Sentinel-2 90th-percentile NDVI $\\ge 0.45$) in Rabi '
-            '(December--February) or Summer (March--May) while CHIRPS rainfall in that window stayed below 60~mm. '
-            'Land green in both windows includes perennial crops such as sugarcane and orchards. '
+            'Irrigated cropland is cropland that stayed green (Sentinel-2 90th-percentile NDVI $\\ge 0.5$) in late Rabi '
+            '(15 February -- 31 March) or Summer (April--May) while CHIRPS rainfall in that window stayed below 30~mm. '
+            'By then long-duration Kharif crops (cotton, tur) are harvested and Rabi crops grown on residual soil moisture '
+            'have matured, so a crop that is still green is being watered. Land green in Summer includes perennial crops '
+            'such as sugarcane and orchards. A first run that tested December--February instead counted 81\\% of cropland '
+            'as irrigated, because cotton, tur and moisture-fed Rabi crops are still green then; it was discarded. '
+            f"The mapped cropland ({lakh(crop)}) is close to the official net sown area of about 173--174 lakh ha "
+            f"\\cite{{rbi2024}}. The irrigated area ({lakh(t['irrigated_total_ha'])}) is higher than the official net irrigated "
+            'area of about 31 lakh ha \\cite{rbi2024}. Official figures count area by source of irrigation and are known to '
+            'under-record private wells, while the satellite class also includes irrigated orchards; the gap will be examined '
+            'district by district. '
             f"Areas are computed in Google Earth Engine ({t['source']}). The thresholds are first values, not yet "
             'calibrated on the field sites, and the numbers are preliminary.']
     (gen / 'irrigated_section.tex').write_text('\n'.join(tex) + '\n')
-    md = ['# Irrigated and rainfed area, 2025–26', '',
+    md = ['# 5. Irrigated and rainfed area, 2025–26', '',
           head.replace('--', '–').replace('\\%', '%').replace('Figure~\\ref{fig:irr}', 'Figure 5')
               .replace('Table~\\ref{tab:irr}', 'Table 5'), '',
           '![Figure 5. Irrigated and rainfed cropland in Maharashtra, water year 2025–26.](figures/fig5_irrigated_rainfed.png){width=100%}',
@@ -152,9 +160,16 @@ def write_sections(t, gen):
           '| Class | Hectares | Lakh ha | Share of cropland |', '|---|---:|---:|---:|']
     for name, ha, sh in rows:
         md.append(f"| {name} | {ha:,.0f} | {ha/1e5:,.1f} | {'–' if sh is None else f'{sh:.1f}%'} |")
-    md += ['', 'Irrigated cropland is cropland that stayed green (Sentinel-2 90th-percentile NDVI ≥ 0.45) in Rabi '
-           '(December–February) or Summer (March–May) while CHIRPS rainfall in that window stayed below 60 mm. '
-           'Land green in both windows includes perennial crops such as sugarcane and orchards. '
+    md += ['', 'Irrigated cropland is cropland that stayed green (Sentinel-2 90th-percentile NDVI ≥ 0.5) in late Rabi '
+           '(15 February – 31 March) or Summer (April–May) while CHIRPS rainfall in that window stayed below 30 mm. '
+           'By then long-duration Kharif crops (cotton, tur) are harvested and Rabi crops grown on residual soil moisture '
+           'have matured, so a crop that is still green is being watered. Land green in Summer includes perennial crops '
+           'such as sugarcane and orchards. A first run that tested December–February instead counted 81% of cropland '
+           'as irrigated, because cotton, tur and moisture-fed Rabi crops are still green then; it was discarded. '
+           f"The mapped cropland ({lakh(crop)}) is close to the official net sown area of about 173–174 lakh ha [12]. "
+           f"The irrigated area ({lakh(t['irrigated_total_ha'])}) is higher than the official net irrigated area of about 31 lakh ha [12]. "
+           'Official figures count area by source of irrigation and are known to under-record private wells, while the '
+           'satellite class also includes irrigated orchards; the gap will be examined district by district. '
            f"Areas are computed in Google Earth Engine ({t['source']}). The thresholds are first values, not yet "
            'calibrated on the field sites, and the numbers are preliminary.', '']
     (gen / 'irrigated_section.md').write_text('\n'.join(md))
@@ -167,9 +182,10 @@ def main():
     a = ap.parse_args()
     state = gpd.read_file(ROOT / 'data/boundaries/maharashtra_state.geojson')
     districts = gpd.read_file(ROOT / 'data/boundaries/maharashtra_districts.geojson')
-    cls = rxr.open_rasterio(a.tif, masked=True).squeeze('band', drop=True)
-    cls = cls.rio.clip(state.geometry, drop=False)
-    t = totals(area_from_raster(cls), a.csv)
+    cls = rxr.open_rasterio(a.tif).squeeze('band', drop=True).astype('uint8')
+    cls = cls.rio.write_nodata(255).rio.clip(state.geometry, drop=True)
+    t = totals(None if a.csv else area_from_raster(cls.where(cls != 255)), a.csv)
+    cls = cls.isel(x=slice(None, None, 2), y=slice(None, None, 2))   # 200 m display, no class bias
     out = ROOT / 'outputs/irrigated_area_2025_26'; out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame([t]).to_csv(out / 'state_totals.csv', index=False)
     gen = ROOT / 'report/latex/generated'; gen.mkdir(parents=True, exist_ok=True)
