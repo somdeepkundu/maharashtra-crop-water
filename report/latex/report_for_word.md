@@ -129,6 +129,8 @@ The gain is strongest in Vidarbha: Wardha (mean z = +1.95), Chandrapur (+1.89) a
 
 This result is preliminary and unvalidated. Higher NDWI can mean more irrigated Rabi area, or a late, wet monsoon that left more soil moisture; the CHIRPS rainfall test and the irrigated-versus-rainfed rules will separate the two. Shares are computed on a 500 m grid, so small fields are blended with their neighbours.
 
+<!-- IRRIGATED_SECTION -->
+
 # 5. Validation
 
 1. **Internal consistency.** In every district, net sown area must not exceed cropland, and gross sown area must not fall below net sown area.
