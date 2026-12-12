@@ -53,6 +53,6 @@ fig.text(0.775,0.62,'\n'.join(txt),fontsize=8.8,color='#1f2a30',va='top',linespa
 fig.text(0.045,0.955,'Rabi 2025–26 crop water was above normal across most of Maharashtra',fontsize=14,fontweight='bold',color='#1f2a30')
 fig.text(0.045,0.925,'Seasonal median NDWI on cropland (Nov 2025 – Feb 2026) as a z-score against Rabi 2019–20 to 2024–25. Sentinel-2 L2A, SCL cloud mask, 500 m.',fontsize=9,color='#4a5560')
 fig.text(0.045,0.022,'Cropland: ESA WorldCover 2021 (class 40). Pixels need ≥ 3 clear scenes in every season. Boundaries: geoBoundaries (CC BY 4.0), display only. WGS 84.',fontsize=7.5,color='#777')
-fig.text(0.975,0.022,'Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay',fontsize=7.5,color='#777',ha='right')
+fig.text(0.975,0.022,'RuDRA Lab, C-TARA, IIT Bombay',fontsize=7.5,color='#777',ha='right')
 ax.set_xlabel('');ax.set_ylabel('')
 fig.savefig('MH_NDWI_anomaly_Rabi_2025_26.png',dpi=200)

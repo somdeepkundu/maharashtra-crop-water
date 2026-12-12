@@ -57,4 +57,4 @@ jupyter lab
 
 ## Credit
 
-Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay. Code is MIT-licensed. Feedback: somdeepkundu@gmail.com
+RuDRA Lab, C-TARA, IIT Bombay. Code is MIT-licensed. 

@@ -11,7 +11,7 @@ Outputs (in --out):
     ndwi_anomaly_<season>_2025_26.png          print-ready map
     ndwi_anomaly_<season>_2025_26_districts.csv district summary
 
-Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay
+RuDRA Lab, C-TARA, IIT Bombay
 """
 import argparse
 import time
@@ -138,7 +138,7 @@ def make_map(z_class, crop, districts, state, season, out_png, stats):
              f'season in water years 2019–20 to 2024–25. Sentinel-2 L2A.', fontsize=9, color='#4a5560')
     fig.text(0.045, 0.022, 'Cropland: ESA WorldCover 2021, ≥ 50% of pixel. Boundaries: geoBoundaries '
              '(CC BY 4.0), display only. Projection: UTM 43N (EPSG:32643).', fontsize=7.5, color='#777')
-    fig.text(0.975, 0.022, 'Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay', fontsize=7.5,
+    fig.text(0.975, 0.022, 'RuDRA Lab, C-TARA, IIT Bombay', fontsize=7.5,
              color='#777', ha='right')
     fig.savefig(out_png, dpi=200)
     plt.close(fig)

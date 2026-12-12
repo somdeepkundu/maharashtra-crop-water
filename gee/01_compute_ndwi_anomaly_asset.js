@@ -1,7 +1,7 @@
 // =====================================================================
 // SCRIPT 1 — Compute NDWI anomaly (Rabi 2025-26 vs 2019-24) and save as asset
 // Run in the Earth Engine Code Editor, then Tasks -> RUN. Takes ~15-40 min.
-// Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay
+// RuDRA Lab, C-TARA, IIT Bombay
 // =====================================================================
 var ASSET = 'projects/ee-project-tapas/assets/MH_NDWI_anomaly_Rabi_2025_26_500m';
 var BASE_YEARS  = [2019, 2020, 2021, 2022, 2023, 2024];

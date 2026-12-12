@@ -1,7 +1,7 @@
 // =====================================================================
 // SCRIPT 2 — View NDWI anomaly map, stats, PNG, exports (reads the asset)
 // Run after Script 1's task has finished.
-// Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay
+// RuDRA Lab, C-TARA, IIT Bombay
 // =====================================================================
 var ASSET = 'projects/ee-project-tapas/assets/MH_NDWI_anomaly_Rabi_2025_26_500m';
 var SCALE = 500;
@@ -50,7 +50,7 @@ names.forEach(function (n, i) {
     ui.Label(n, {margin: '0 0 4px 0', fontSize: '12px'})
   ], ui.Panel.Layout.Flow('horizontal')));
 });
-legend.add(ui.Label('Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay',
+legend.add(ui.Label('RuDRA Lab, C-TARA, IIT Bombay',
   {fontSize: '10px', color: '#777', margin: '6px 0 0 0'}));
 Map.add(legend);
 

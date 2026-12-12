@@ -7,7 +7,7 @@ Runs on the lab server. Resumable: tiles already on disk are skipped.
 
 Output: data/raw/s2_monthly/<period>/tile_<row>_<col>.nc  (int16, x10000, compressed)
 
-Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay
+RuDRA Lab, C-TARA, IIT Bombay
 """
 import argparse
 import time

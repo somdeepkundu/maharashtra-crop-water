@@ -1,6 +1,6 @@
 # Phase 1 plan — maps and report
 
-Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay · guided by Prof. Pennan Chinnasamy
+RuDRA Lab, C-TARA, IIT Bombay
 
 **Goal:** statewide maps of cropland, net and gross sown area, and irrigated vs rainfed land for Maharashtra, water year 2025–26 (June 2025 – May 2026), with a written analysis report. A dashboard is proposed as Phase 2.
 
@@ -110,7 +110,7 @@ gantt
     Statewide maps                         :         o1, after a4, 3d
     District / taluka tables               :         o2, after a5, 2d
     Report draft                           :         o3, after o1, 4d
-    Review with Pennan sir                 :milestone, m1, after o3, 0d
+    Review                                 :milestone, m1, after o3, 0d
 ```
 
 Target: report draft about four weeks from now, early January 2027. The baseline download is the longest step; if it runs slowly, the 2025–26 maps can be finished first and the anomaly maps added after.

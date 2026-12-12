@@ -6,7 +6,7 @@ Reads the global daily COGs over HTTP, clipped to Maharashtra, so only a small w
 Recent months may only exist as 'prelim' files; the script falls back to those.
 Output: data/raw/chirps/chirps_daily_mh.nc and chirps_monthly_mh.nc
 
-Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay
+RuDRA Lab, C-TARA, IIT Bombay
 """
 import argparse
 from pathlib import Path
