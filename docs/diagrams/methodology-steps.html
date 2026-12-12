@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology: six stages to irrigated vs rainfed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Steps · Methodology</p>
+    <h1>From open satellite data to irrigated and rainfed cropland</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="methodology-steps-title methodology-steps-desc">
+        <title id="methodology-steps-title">Methodology: six stages to irrigated vs rainfed</title>
+        <desc id="methodology-steps-desc">Six ordered stages from open data to outputs, with irrigated vs rainfed classification as the focal stage.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+<g transform="translate(0,-112)">
+        <g aria-hidden="true">
+<rect x="88" y="240" width="184" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="data" data-index="1"/>
+<rect x="272" y="240" width="184" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="pre" data-index="2"/>
+<rect x="456" y="240" width="184" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="idx" data-index="3"/>
+<rect x="640" y="240" width="184" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="crop" data-index="4"/>
+<rect x="824" y="240" width="184" height="48" fill="rgba(191,69,32,0.08)" data-role="rail" data-step="irr" data-index="5" data-focal="true"/>
+<line x1="824" y1="240" x2="1008" y2="240" stroke="#bf4520" stroke-width="1"/><line x1="824" y1="288" x2="1008" y2="288" stroke="#bf4520" stroke-width="1"/>
+<rect x="1008" y="240" width="184" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="out" data-index="6"/>
+        </g>
+        <g aria-hidden="true"><line x1="180" y1="184" x2="180" y2="220" stroke="#bfc0c0" stroke-width="1"/><line x1="364" y1="184" x2="364" y2="220" stroke="#bfc0c0" stroke-width="1"/><line x1="548" y1="184" x2="548" y2="220" stroke="#bfc0c0" stroke-width="1"/><line x1="732" y1="184" x2="732" y2="220" stroke="#bfc0c0" stroke-width="1"/><line x1="916" y1="184" x2="916" y2="220" stroke="#bf4520" stroke-width="1"/><line x1="1100" y1="184" x2="1100" y2="220" stroke="#bfc0c0" stroke-width="1"/></g>
+        <g font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="600" letter-spacing="0.14em" text-anchor="middle">
+<text x="180" y="164" fill="#4f5d75" data-role="number" data-step="data">01</text>
+<text x="364" y="164" fill="#4f5d75" data-role="number" data-step="pre">02</text>
+<text x="548" y="164" fill="#4f5d75" data-role="number" data-step="idx">03</text>
+<text x="732" y="164" fill="#4f5d75" data-role="number" data-step="crop">04</text>
+<text x="916" y="164" fill="#bf4520" data-role="number" data-step="irr">05</text>
+<text x="1100" y="164" fill="#4f5d75" data-role="number" data-step="out">06</text>
+        </g>
+        <g aria-hidden="true" fill="#f5f5f5" stroke-width="1">
+<circle cx="180" cy="264" r="36" stroke="none"/>
+<circle cx="180" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="data"/>
+<circle cx="364" cy="264" r="36" stroke="none"/>
+<circle cx="364" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="pre"/>
+<circle cx="548" cy="264" r="36" stroke="none"/>
+<circle cx="548" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="idx"/>
+<circle cx="732" cy="264" r="36" stroke="none"/>
+<circle cx="732" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="crop"/>
+<circle cx="916" cy="264" r="36" stroke="none"/>
+<circle cx="916" cy="264" r="36" fill="rgba(191,69,32,0.08)" stroke="#bf4520" data-role="medallion" data-step="irr" data-focal="true"/>
+<circle cx="1100" cy="264" r="36" stroke="none"/>
+<circle cx="1100" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="out"/>
+        </g>
+<text x="180" y="268" fill="#2d3142" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0.06em">S2</text>
+<text x="364" y="268" fill="#2d3142" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0.06em">SCL</text>
+<text x="548" y="268" fill="#2d3142" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0.06em">NDWI</text>
+<text x="732" y="268" fill="#2d3142" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0.06em">NSA</text>
+<text x="916" y="268" fill="#bf4520" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0.06em">IRR</text>
+<text x="1100" y="268" fill="#2d3142" font-family="'Geist Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0.06em">QA</text>
+<text x="180" y="360" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Open data</text>
+<text x="180" y="388" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">Sentinel-2, CHIRPS,</text>
+<text x="180" y="408" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">WorldCover; 2019–2026</text>
+<text x="364" y="360" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Preprocess</text>
+<text x="364" y="388" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">SCL cloud mask,</text>
+<text x="364" y="408" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">monthly medians</text>
+<text x="548" y="360" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Indices</text>
+<text x="548" y="388" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">NDVI, NDWI, OPTRAM soil</text>
+<text x="548" y="408" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">moisture; dry months</text>
+<text x="732" y="360" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Cropland and seasons</text>
+<text x="732" y="388" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">NDVI amplitude ≥ 0.25;</text>
+<text x="732" y="408" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">net, gross sown, CI</text>
+<text x="916" y="360" fill="#bf4520" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Irrigated vs rainfed</text>
+<text x="916" y="388" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">crop stays green and wet</text>
+<text x="916" y="408" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">through dry months</text>
+<text x="1100" y="360" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Checks and outputs</text>
+<text x="1100" y="388" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">govt stats, field sites;</text>
+<text x="1100" y="408" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle">maps, tables, report</text>
+<line x1="80" y1="452" x2="1200" y2="452" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="80" y="484" fill="#4f5d75" font-family="'Instrument Serif', serif" font-style="italic" font-size="14">Equal spacing shows order, not elapsed time. Stage 05 is the study's central result.</text>
+</g>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
