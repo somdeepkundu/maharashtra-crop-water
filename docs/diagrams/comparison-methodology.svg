@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="2560" height="1000">
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4f5d75"/></marker></defs>
+<rect x="40" y="190" width="190" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="52" y="208" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#4f5d75" letter-spacing="1.2">01</text>
+<text x="52" y="228" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#2d3142">Open data</text>
+<text x="52" y="248" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">Sentinel-2, 2018–2024</text>
+<text x="52" y="264" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">CHIRPS daily rain</text>
+<text x="52" y="280" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">WorldCover cropland</text>
+<text x="280" y="56" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#bf4520" letter-spacing="1.6">DRY-SEASON GREENNESS METHOD (THIS STUDY)</text>
+<text x="280" y="306" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#4f5d75" letter-spacing="1.6">SEASON-COUNT METHOD (CRC/MRSAC)</text>
+<rect x="280" y="70" width="210" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="292" y="88" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#4f5d75" letter-spacing="1.2">02</text>
+<text x="292" y="108" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#2d3142">Dry windows</text>
+<text x="292" y="128" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">late Rabi: 15 Feb–31 Mar</text>
+<text x="292" y="144" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">Summer: Apr–May</text>
+<text x="292" y="160" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">S2 surface reflectance</text>
+<rect x="530" y="70" width="230" height="110" rx="6" fill="rgba(191,69,32,0.07)" stroke="#bf4520" stroke-width="1"/>
+<text x="542" y="88" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#bf4520" letter-spacing="1.2">03</text>
+<text x="542" y="108" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#bf4520">Watered-crop test</text>
+<text x="542" y="128" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">p90 NDVI ≥ 0.5</text>
+<text x="542" y="144" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">and window rain &lt; 30 mm</text>
+<text x="542" y="160" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">in either window</text>
+<rect x="800" y="70" width="170" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="812" y="88" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#4f5d75" letter-spacing="1.2">04</text>
+<text x="812" y="108" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#2d3142">Classes</text>
+<text x="812" y="128" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">pass → irrigated</text>
+<text x="812" y="144" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">fail → rainfed</text>
+<rect x="280" y="320" width="210" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="292" y="338" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#4f5d75" letter-spacing="1.2">02</text>
+<text x="292" y="358" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#2d3142">Season detection</text>
+<text x="292" y="378" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">Kharif, Rabi, Summer</text>
+<text x="292" y="394" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">NDVI peak ≥ 0.4</text>
+<text x="292" y="410" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">rise ≥ 0.2 over minimum</text>
+<rect x="530" y="320" width="230" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="542" y="338" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#4f5d75" letter-spacing="1.2">03</text>
+<text x="542" y="358" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#2d3142">Count seasons</text>
+<text x="542" y="378" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">no water or rain check</text>
+<text x="542" y="394" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">S2 top-of-atmosphere</text>
+<text x="542" y="410" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">with Cloud Score+</text>
+<rect x="800" y="320" width="170" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="812" y="338" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#4f5d75" letter-spacing="1.2">04</text>
+<text x="812" y="358" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#2d3142">Classes</text>
+<text x="812" y="378" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">2+ seasons → irrigated</text>
+<text x="812" y="394" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">Kharif only → rainfed</text>
+<rect x="1030" y="190" width="210" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1042" y="208" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#4f5d75" letter-spacing="1.2">05</text>
+<text x="1042" y="228" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#2d3142">District sums</text>
+<text x="1042" y="248" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">FAO GAUL districts, 30 m</text>
+<text x="1042" y="264" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">2018–19 → 2023–24</text>
+<text x="1042" y="280" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4f5d75">transition, official NIA</text>
+<path d="M230,235 L255.0,235 L255.0,125 L280,125" stroke="#4f5d75" stroke-width="1" fill="none" marker-end="url(#a)"/>
+<path d="M230,255 L255.0,255 L255.0,375 L280,375" stroke="#4f5d75" stroke-width="1" fill="none" marker-end="url(#a)"/>
+<path d="M490,125 L530,125" stroke="#4f5d75" stroke-width="1" fill="none" marker-end="url(#a)"/>
+<path d="M760,125 L800,125" stroke="#4f5d75" stroke-width="1" fill="none" marker-end="url(#a)"/>
+<path d="M490,375 L530,375" stroke="#4f5d75" stroke-width="1" fill="none" marker-end="url(#a)"/>
+<path d="M760,375 L800,375" stroke="#4f5d75" stroke-width="1" fill="none" marker-end="url(#a)"/>
+<path d="M970,125 L1000.0,125 L1000.0,235 L1030,235" stroke="#4f5d75" stroke-width="1" fill="none" marker-end="url(#a)"/>
+<path d="M970,375 L1000.0,375 L1000.0,255 L1030,255" stroke="#4f5d75" stroke-width="1" fill="none" marker-end="url(#a)"/>
+<line x1="40" y1="462" x2="1240" y2="462" stroke="rgba(45,49,66,0.12)"/>
+<text x="40" y="486" font-family="Inter, sans-serif" font-style="italic" font-size="12" fill="#4f5d75">Both methods share the inputs and the district sums; they differ in how a cropland pixel is called irrigated (step 03).</text>
+</svg>

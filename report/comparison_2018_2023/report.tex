@@ -4,9 +4,8 @@
 \begin{document}
 \thispagestyle{empty}
 \begin{flushleft}
-{\sffamily\small\color{accent}\textbf{TECHNICAL NOTE \quad·\quad COMPARISON}}\\[8pt]
 {\sffamily\fontsize{22}{27}\selectfont\bfseries\color{ink}Irrigated and rainfed cropland\\ in Maharashtra, 2018--19 and 2023--24}\\[10pt]
-{\large\color{muted}Our rule against the CRC/MRSAC estimates for the same years}\\[14pt]
+{\large\color{muted}A dry-season greenness method compared with the CRC/MRSAC estimates}\\[14pt]
 {\sffamily\small RuDRA Lab, Centre for Technology Alternatives for Rural Areas (CTARA)\\ Indian Institute of Technology Bombay}\\[4pt]
 {\sffamily\small\color{muted}December 2026}
 \end{flushleft}
@@ -15,24 +14,28 @@
 
 \begin{center}
 \begin{minipage}{0.92\linewidth}\small
-\textbf{Summary.} With our rule, irrigated cropland in Maharashtra rose from \textbf{27.8~lakh~ha (16\%)} in
+\textbf{Summary.} With the dry-season greenness method, irrigated cropland in Maharashtra rose from \textbf{27.8~lakh~ha (16\%)} in
 2018--19 to \textbf{50.3~lakh~ha (29\%)} in 2023--24. The CRC/MRSAC report gives 76.6 and 101.7~lakh~ha for the
-same years. Both show a rise of about 22--25~lakh~ha, but their level is about twice ours and about three times
-the official net irrigated area ($\approx$31~lakh~ha). Applying their rule to our Sentinel-2 data reproduces their
+same years. Both show a rise of about 22--25~lakh~ha, but the CRC/MRSAC level is about twice as high and about three times
+the official net irrigated area ($\approx$31~lakh~ha). Applying the season-count rule to the same Sentinel-2 data reproduces the CRC/MRSAC
 jump, so the gap comes from how irrigated land is defined, not from the satellite data. All numbers are preliminary.
 \end{minipage}
 \end{center}
 
-\section{Two definitions of irrigated land}
+\section{Methodology}
 The CRC/MRSAC report calls any land cropped in two or more seasons irrigated. That also counts Rabi crops grown on
-soil moisture left by the monsoon, common in Marathwada and Vidarbha. Our rule counts land as irrigated only if it
-stays green after that moisture is gone (Table~\ref{tab:rules}).
+soil moisture left by the monsoon, common in Marathwada and Vidarbha. The dry-season greenness method used here counts land as irrigated only if it stays green after that moisture is gone and almost no rain falls (Figure~\ref{fig:method}, Table~\ref{tab:rules}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/fig1_methodology.png}
+\caption{Workflow of the two methods. Both start from the same open data and end in the same district sums; step~03 is where they differ.}\label{fig:method}
+\end{figure}
 
 \begin{table}[H]\centering\small
-\caption{The two rules.}\label{tab:rules}
+\caption{The two methods.}\label{tab:rules}
 \begin{tabularx}{\linewidth}{lLL}
 \toprule
- & CRC/MRSAC rule & Our rule\\
+ & Season count (CRC/MRSAC) & Dry-season greenness\\
 \midrule
 Input data & NRSC LULC seasonal classes, 1:250,000 & Sentinel-2 L2A, 20~m; CHIRPS rainfall\\
 Rainfed & Kharif only & Cropland not classed as irrigated\\
@@ -43,19 +46,19 @@ Cropland mask & NRSC seasonal cropland & ESA WorldCover 2021, fixed\\
 \end{tabularx}
 \end{table}
 
-Both rules were run on Sentinel-2 in Google Earth Engine and summed by district (FAO GAUL 2015) at 30~m. The
-CRC-rule run used top-of-atmosphere Sentinel-2 with Cloud Score+, because surface reflectance does not cover
+Both methods were run on Sentinel-2 in Google Earth Engine and summed by district (FAO GAUL 2015) at 30~m. The
+season-count run used top-of-atmosphere Sentinel-2 with Cloud Score+, because surface reflectance does not cover
 Kharif 2018 over India.
 
 \section{Statewide results}
-Our rule puts 2023--24 irrigated area at half the CRC/MRSAC figure; our 2018--19 figure is close to the official
+The dry-season greenness method puts 2023--24 irrigated area at half the CRC/MRSAC figure, and its 2018--19 figure is close to the official
 net irrigated area (Table~\ref{tab:state}).
 
 \begin{table}[H]\centering\small
 \caption{Statewide area, lakh ha.}\label{tab:state}
 \begin{tabularx}{\linewidth}{Lrrr}
 \toprule
- & CRC/MRSAC report & Our rule & Official NIA\\
+ & CRC/MRSAC report & Dry-season greenness & Official NIA\\
 \midrule
 Irrigated 2018--19 & 76.55 (54\%) & 27.78 (16\%) & $\approx$31\\
 Irrigated 2023--24 & 101.68 (66\%) & 50.33 (29\%) & $\approx$31\\
@@ -67,8 +70,8 @@ Cropland & 141.79 $\rightarrow$ 153.21 & 174.65 (fixed) & $\approx$173 (NSA)\\
 \end{tabularx}
 \end{table}
 
-Most of our increase is late Rabi irrigation, from 18.25 to 41.99~lakh~ha. Summer and perennial irrigation stayed
-near 8--10~lakh~ha (9.53 $\rightarrow$ 8.34). Our 2025--26 Phase~1 run gave 56.1~lakh~ha (32\%), continuing the trend.
+Most of the increase is late Rabi irrigation, from 18.25 to 41.99~lakh~ha. Summer and perennial irrigation stayed
+near 8--10~lakh~ha (9.53 $\rightarrow$ 8.34). The 2025--26 Phase~1 run gave 56.1~lakh~ha (32\%), continuing the trend.
 
 \section{Transitions and districts}
 Land moved in both directions between the two years, so part of the change follows each year's water, not new
@@ -78,7 +81,7 @@ irrigation (Table~\ref{tab:tr}).
 \caption{Transitions, 2018--19 $\rightarrow$ 2023--24, lakh ha.}\label{tab:tr}
 \begin{tabular}{lrr}
 \toprule
- & CRC rule on our data & Our rule\\
+ & Season count, same data & Dry-season greenness\\
 \midrule
 Stable rainfed & 54.30 & 113.46\\
 Rainfed $\rightarrow$ irrigated & 33.23 & 33.41\\
@@ -88,23 +91,23 @@ Stable irrigated & 28.13 & 16.93\\
 \end{tabular}
 \end{table}
 
-With the CRC rule on our data, irrigated area rose by 29.5~lakh~ha (40.9 $\rightarrow$ 70.4), close to the
+With the season-count rule on the same data, irrigated area rose by 29.5~lakh~ha (40.9 $\rightarrow$ 70.4), close to the
 report's 25.1. About 11~lakh~ha went from irrigated back to rainfed; farms rarely lose irrigation on that scale in
-five years. The largest gains under our rule were in Aurangabad (+2.26~lakh~ha), Jalgaon (+2.19), Ahmednagar
+five years. The largest gains under the dry-season greenness method were in Aurangabad (+2.26~lakh~ha), Jalgaon (+2.19), Ahmednagar
 (+2.16), Buldana (+2.11) and Jalna (+2.01) (Figure~\ref{fig:dist}). Bhandara and Gondiya fell sharply; paddy
 there is harvested before February, so their 2018--19 values may be Rabi crops on residual water.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.78\linewidth]{figures/fig1_district_irrigated.png}
-\caption{Irrigated cropland by district under our rule, 2018--19 and 2023--24.}\label{fig:dist}
+\includegraphics[width=0.78\linewidth]{figures/fig2_district_irrigated.png}
+\caption{Irrigated cropland by district, dry-season greenness method, 2018--19 and 2023--24.}\label{fig:dist}
 \end{figure}
 
 \section{Limitations and next steps}
 \begin{itemize}
 \item \textbf{Pre-monsoon rain.} Summer irrigation is zero for 2023--24 in 17 districts; April--May 2024 showers
 probably failed the 30~mm dry test, so 2023--24 is somewhat underestimated. A monthly rain test would fix this.
-\item \textbf{Different data per rule.} The CRC-rule run used top-of-atmosphere data and our rule surface
-reflectance; compare levels within a rule and the two rules by their shares.
+\item \textbf{Different data per rule.} The season-count run used top-of-atmosphere data and the dry-season greenness run surface
+reflectance; compare levels within a method and the two methods by their shares.
 \item \textbf{Thresholds not yet calibrated} against Loni Devkar, Datli and Musalgaon field data.
 \item \textbf{Fixed cropland mask.} WorldCover 2021 is used for both years, so cropland expansion is not captured.
 \item \textbf{Next:} fix the rain test, compare with district net irrigated area, and run 2019--20 to 2022--23.
