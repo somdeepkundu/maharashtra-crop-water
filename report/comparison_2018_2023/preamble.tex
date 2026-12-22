@@ -1,0 +1,57 @@
+% =====================================================================
+%  Irrigated and rainfed cropland in Maharashtra, 2018-19 and 2023-24 comparison
+%  Methodology report — RuDRA Lab, C-TARA, IIT Bombay
+%  Compile: latexmk -pdf report.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Page and fonts ----------
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc]{mathpazo}
+\linespread{1.06}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype}
+
+% ---------- Maths, tables, figures ----------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage[font=small,labelfont={bf,sf},labelsep=period,skip=6pt]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% ---------- Colour and headings ----------
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1F2A30}
+\definecolor{accent}{HTML}{018571}
+\definecolor{rust}{HTML}{BF4520}
+\definecolor{muted}{HTML}{4F5D75}
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\color{accent}\thesection}{0.8em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+
+% ---------- Header / footer ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}Irrigated and rainfed cropland, 2018--19 and 2023--24}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}RuDRA Lab, C-TARA, IIT Bombay}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+
+% ---------- Links ----------
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={Irrigated and rainfed cropland in Maharashtra, 2018-19 and 2023-24 comparison},
+  pdfauthor={RuDRA Lab, C-TARA, IIT Bombay}}
+\usepackage{url}
+
+\newcommand{\repo}{\url{https://github.com/somdeepkundu/maharashtra-crop-water}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% =====================================================================
