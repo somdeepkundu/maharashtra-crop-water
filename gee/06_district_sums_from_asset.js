@@ -2,7 +2,7 @@
 // Step 2: district areas from the saved class image (fast).
 // Step 1 = irrigated_rainfed_2018_2023.js, whose image export now goes
 // to an Asset. Run this only after that Asset task shows a tick.
-// Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay
+// Somdeep Kundu, RuDRA Lab, CTARA, IIT Bombay
 // =====================================================================
 
 // Paste your asset path here (Assets tab -> click the asset -> copy ID)

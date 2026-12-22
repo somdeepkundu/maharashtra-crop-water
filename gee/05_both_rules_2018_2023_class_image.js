@@ -8,7 +8,7 @@
 //
 // Sentinel-2 L1C (S2_HARMONIZED) + Cloud Score+ is used for BOTH years,
 // because Surface Reflectance (L2A) does not cover Kharif 2018 in India.
-// Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay
+// Somdeep Kundu, RuDRA Lab, CTARA, IIT Bombay
 // =====================================================================
 
 // ---- Settings -------------------------------------------------------

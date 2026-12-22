@@ -6,7 +6,7 @@
 // window < 30 mm. Everything else on cropland = rainfed.
 // Same data as the 2025-26 Phase 1 run: Sentinel-2 L2A (SR) + SCL mask.
 // (SR covers Feb-May 2019, so 2018-19 works for our rule.)
-// Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay
+// Somdeep Kundu, RuDRA Lab, CTARA, IIT Bombay
 // =====================================================================
 
 var YEARS     = [2018, 2023];

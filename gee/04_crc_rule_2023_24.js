@@ -5,7 +5,7 @@
 //   2 or more seasons      -> irrigated
 //   No NDWI, no rainfall / dry-month test.
 // Our Sentinel-2 seasons stand in for NRSC LULC seasonal classes.
-// Somdeep Kundu, RuDRA Lab, C-TARA, IIT Bombay
+// Somdeep Kundu, RuDRA Lab, CTARA, IIT Bombay
 // =====================================================================
 
 // ---- Settings -------------------------------------------------------
